@@ -1,0 +1,40 @@
+﻿
+   C:\Users\lenovo\lab_main\views\index.ejs
+[37m      L1 |[90m<%- include('partials/header', { title: 'Welcome' , active: 'home' }) %>[39m
+[37m          ^ [31mSpecial characters must be escaped : [ < ]. (spec-char-escape)[39m
+[37m      L1 |[90m...{ title: 'Welcome' , active: 'home' }) %>[39m
+[37m                                                     ^ [31mSpecial characters must be escaped : [ > ]. (spec-char-escape)[39m
+[37m      L1 |[90m<%- include('partials/header', { title: 'Welcome' , active: 'home' }) %>[39m
+[37m          ^ [31mDoctype must be declared before any non-comment content. (doctype-first)[39m
+[37m      L40 |[90m                <% [{m:'GET', c:'#4f8ef7', r:'/', d:'Welcome page', s:'200 OK'}, {m:'GET', c:'#4f8ef7...[39m
+[37m                           ^ [31mSpecial characters must be escaped : [ < ]. (spec-char-escape)[39m
+[37m      L40 |[90m...ent info', s:'200 Updated'}].forEach(x => { %>[39m
+[37m                                                      ^ [31mSpecial characters must be escaped : [ > ]. (spec-char-escape)[39m
+[37m      L40 |[90m...nfo', s:'200 Updated'}].forEach(x => { %>[39m
+[37m                                                      ^ [31mSpecial characters must be escaped : [ > ]. (spec-char-escape)[39m
+[37m      L46 |[90m                                <%= x.m %>[39m
+[37m                                           ^ [31mSpecial characters must be escaped : [ < ]. (spec-char-escape)[39m
+[37m      L46 |[90m...                               <%= x.m %>[39m
+[37m                                                      ^ [31mSpecial characters must be escaped : [ > ]. (spec-char-escape)[39m
+[37m      L50 |[90m                                <%= x.r %>[39m
+[37m                                           ^ [31mSpecial characters must be escaped : [ < ]. (spec-char-escape)[39m
+[37m      L50 |[90m...                               <%= x.r %>[39m
+[37m                                                      ^ [31mSpecial characters must be escaped : [ > ]. (spec-char-escape)[39m
+[37m      L53 |[90m                            <%= x.d %>[39m
+[37m                                       ^ [31mSpecial characters must be escaped : [ < ]. (spec-char-escape)[39m
+[37m      L53 |[90m                            <%= x.d %>[39m
+[37m                                                ^ [31mSpecial characters must be escaped : [ > ]. (spec-char-escape)[39m
+[37m      L56 |[90m                            <%= x.s %>[39m
+[37m                                       ^ [31mSpecial characters must be escaped : [ < ]. (spec-char-escape)[39m
+[37m      L56 |[90m                            <%= x.s %>[39m
+[37m                                                ^ [31mSpecial characters must be escaped : [ > ]. (spec-char-escape)[39m
+[37m      L59 |[90m                    <% }); %>[39m
+[37m                               ^ [31mSpecial characters must be escaped : [ < ]. (spec-char-escape)[39m
+[37m      L59 |[90m                    <% }); %>[39m
+[37m                                       ^ [31mSpecial characters must be escaped : [ > ]. (spec-char-escape)[39m
+[37m      L102 |[90m    <%- include('partials/footer') %>[39m
+[37m                ^ [31mSpecial characters must be escaped : [ < ]. (spec-char-escape)[39m
+[37m      L102 |[90m    <%- include('partials/footer') %>[39m
+[37m                                                ^ [31mSpecial characters must be escaped : [ > ]. (spec-char-escape)[39m
+
+Scanned 1 files, found 18 errors in 1 files (18 ms)

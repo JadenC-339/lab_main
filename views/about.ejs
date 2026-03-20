@@ -1,0 +1,53 @@
+<%- include('partials/header', { title: 'About' , active: 'about' }) %>
+
+    <div class="fu" style="margin-bottom:44px;">
+        <div class="page-eyebrow">GET /about → 200 OK</div>
+        <h1 class="page-title">Student <span
+                style="background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Profile</span>
+        </h1>
+        <p class="page-sub">Name, roll number, and course information.</p>
+    </div>
+
+    <div class="grid2 fu d1" style="margin-bottom:24px;">
+        <div class="card" style="text-align:center;padding:36px 24px;">
+            <div
+                style="width:88px;height:88px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:#fff;margin:0 auto 16px;">
+                <%= student.name.split(' ').map(n=>n[0]).join('') %>
+            </div>
+            <h2 style="font-size:1.15rem;margin-bottom:4px;"><%= student.name %></h2>
+            <p style="color:var(--text2);font-size:0.85rem;margin-bottom:14px;">Roll No. <%= student.rollNo %></p>
+            <span class="tag green">Active Student</span>
+        </div>
+
+        <div class="card">
+            <div class="page-eyebrow">Core Details</div>
+            <h3 style="font-size:1rem;margin-bottom:18px;">Academic Information</h3>
+            <div class="info-row">
+                <span class="info-label">Name</span>
+                <span class="info-val"><%= student.name %></span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Roll Number</span>
+                <span class="info-val" style="font-family:monospace;color:var(--accent);">#<%= student.rollNo %></span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Course</span>
+                <span class="info-val"><%= student.course %></span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Year</span>
+                <span class="info-val"><%= student.year %></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="card fu d2">
+        <div class="page-eyebrow">Response Preview</div>
+        <pre><code><span style="color:var(--text2)">GET /about  →  200 OK</span>
+
+<span style="color:var(--accent3)">Name    :</span> <%= student.name %>
+<span style="color:var(--accent3)">Roll No :</span> <%= student.rollNo %>
+<span style="color:var(--accent3)">Course  :</span> <%= student.course %></code></pre>
+    </div>
+
+    <%- include('partials/footer') %>

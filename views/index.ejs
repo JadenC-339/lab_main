@@ -1,0 +1,101 @@
+<%- include('partials/header', { title: 'Welcome' , active: 'home' }) %>
+
+    <section class="fu" style="margin-bottom:56px;">
+        <span class="tag green" style="display:inline-flex;align-items:center;gap:6px;margin-bottom:18px;">
+            <span
+                style="width:6px;height:6px;border-radius:50%;background:var(--accent3);animation:blink 2s infinite;"></span>
+            Server running on Port 3000
+        </span>
+        <h1 class="page-title">
+            Welcome to<br>
+            <span
+                style="background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Student
+                Information</span><br>Server
+        </h1>
+        <p class="page-sub">A Node.js + Express server with Morgan logging. Explore student data via clean REST routes.
+        </p>
+        <div style="display:flex;gap:12px;margin-top:28px;flex-wrap:wrap;">
+            <a href="/about"
+                style="background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;padding:11px 26px;border-radius:var(--radius-sm);font-family:'DM Sans',sans-serif;font-size:0.9rem;font-weight:500;cursor:pointer;text-decoration:none;display:inline-block;">View
+                Profile →</a>
+            <a href="/contact"
+                style="background:transparent;color:var(--text2);border:1px solid var(--border2);padding:11px 26px;border-radius:var(--radius-sm);font-family:'DM Sans',sans-serif;font-size:0.9rem;cursor:pointer;text-decoration:none;display:inline-block;">Contact
+                Info</a>
+        </div>
+    </section>
+
+    <div class="card fu d1" style="margin-bottom:28px;">
+        <div class="page-eyebrow">API Routes</div>
+        <h2 style="font-size:1.15rem;margin-bottom:22px;">All Available Endpoints</h2>
+        <table style="width:100%;border-collapse:collapse;font-size:0.875rem;">
+            <thead>
+                <tr style="border-bottom:1px solid var(--border2);">
+                    <th style="text-align:left;padding:8px 14px;color:var(--text2);font-weight:500;">Method</th>
+                    <th style="text-align:left;padding:8px 14px;color:var(--text2);font-weight:500;">Route</th>
+                    <th style="text-align:left;padding:8px 14px;color:var(--text2);font-weight:500;">Description</th>
+                    <th style="text-align:left;padding:8px 14px;color:var(--text2);font-weight:500;">Returns</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% [{m:'GET', c:'#4f8ef7', r:'/', d:'Welcome page', s:'200 OK'}, {m:'GET', c:'#4f8ef7', r:'/about', d:'Student name, roll no, course', s:'200 OK'}, {m:'GET', c:'#4f8ef7', r:'/contact', d:'Email & contact info', s:'200 OK'}, {m:'POST', c:'#00d4aa', r:'/register', d:'Register a student', s:'201 Created'}, {m:'PUT', c:'#f7a94f', r:'/update', d:'Update student info', s:'200 Updated'}].forEach(x => { %>
+                    <tr style="border-bottom:1px solid var(--border);"
+                        onmouseover="this.style.background='rgba(255,255,255,0.025)'"
+                        onmouseout="this.style.background='transparent'">
+                        <td style="padding:11px 14px;"><span
+                                style="font-family:'Syne',sans-serif;font-size:0.72rem;font-weight:700;color:<%= x.c %>;border:1px solid currentColor;border-radius:4px;padding:2px 8px;">
+                                <%= x.m %>
+                            </span></td>
+                        <td style="padding:11px 14px;font-family:monospace;"><a href="<%= x.r %>"
+                                style="color:var(--text);text-decoration:none;">
+                                <%= x.r %>
+                            </a></td>
+                        <td style="padding:11px 14px;color:var(--text2);">
+                            <%= x.d %>
+                        </td>
+                        <td style="padding:11px 14px;font-family:monospace;font-size:0.78rem;color:var(--text3);">
+                            <%= x.s %>
+                        </td>
+                    </tr>
+                    <% }); %>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="grid2 fu d2">
+        <div class="card">
+            <div class="page-eyebrow">Middleware</div>
+            <h3 style="font-size:1rem;margin-bottom:16px;">Stack</h3>
+            <div class="info-row"><span class="info-label">Logger</span><span class="tag blue">Morgan</span></div>
+            <div class="info-row"><span class="info-label">Body (JSON)</span><span
+                    class="tag purple">express.json()</span></div>
+            <div class="info-row"><span class="info-label">Body (Form)</span><span
+                    class="tag purple">express.urlencoded()</span></div>
+        </div>
+        <div class="card">
+            <div class="page-eyebrow">Postman — POST /register</div>
+            <h3 style="font-size:1rem;margin-bottom:12px;">Sample Request</h3>
+            <pre><code><span style="color:var(--accent)">POST</span> /register
+<span style="color:var(--text2)">Content-Type: application/json</span>
+
+{
+  <span style="color:var(--accent3)">"name"</span>  : <span style="color:var(--accent2)">"John Doe"</span>,
+  <span style="color:var(--accent3)">"rollNo"</span>: <span style="color:var(--accent2)">"23"</span>,
+  <span style="color:var(--accent3)">"course"</span>: <span style="color:var(--accent2)">"Comp Eng"</span>
+}
+<span style="color:var(--text3)">→ 201 Created</span></code></pre>
+        </div>
+    </div>
+
+    <style>
+        @keyframes blink {
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.3;
+            }
+        }
+    </style>
+    <%- include('partials/footer') %>

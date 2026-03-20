@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %> — Student Info Server</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --bg: #0a0d14;
+            --bg2: #111520;
+            --bg3: #181d2b;
+            --border: rgba(255, 255, 255, 0.07);
+            --border2: rgba(255, 255, 255, 0.13);
+            --accent: #4f8ef7;
+            --accent2: #7c5cfc;
+            --accent3: #00d4aa;
+            --text: #e8ecf4;
+            --text2: #8b96b0;
+            --text3: #5a6278;
+            --error: #f75f5f;
+            --radius: 14px;
+            --radius-sm: 8px;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image: linear-gradient(rgba(79, 142, 247, 0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(79, 142, 247, 0.025) 1px, transparent 1px);
+            background-size: 44px 44px;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 13, 20, 0.88);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 40px;
+            height: 62px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 1rem;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 4px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text2);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            padding: 6px 14px;
+            border-radius: var(--radius-sm);
+            transition: all 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--text);
+            background: var(--bg3);
+        }
+
+        .pill {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            padding: 3px 10px;
+            border-radius: 20px;
+            background: rgba(79, 142, 247, 0.12);
+            color: var(--accent);
+            border: 1px solid rgba(79, 142, 247, 0.22);
+        }
+
+        main {
+            position: relative;
+            z-index: 1;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 56px 40px;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.4px;
+        }
+
+        .page-eyebrow {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .page-title {
+            font-size: clamp(1.9rem, 5vw, 3rem);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 12px;
+        }
+
+        .page-sub {
+            color: var(--text2);
+            font-size: 1rem;
+            line-height: 1.65;
+            max-width: 540px;
+        }
+
+        .card {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px 32px;
+            transition: border-color 0.25s, box-shadow 0.25s;
+        }
+
+        .card:hover {
+            border-color: var(--border2);
+            box-shadow: 0 6px 36px rgba(0, 0, 0, 0.4);
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: var(--text2);
+            font-size: 0.875rem;
+        }
+
+        .info-val {
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            font-size: 0.78rem;
+            font-weight: 500;
+            padding: 3px 11px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            color: var(--text2);
+            background: var(--bg3);
+        }
+
+        .tag.blue {
+            color: var(--accent);
+            border-color: rgba(79, 142, 247, 0.28);
+            background: rgba(79, 142, 247, 0.07);
+        }
+
+        .tag.purple {
+            color: var(--accent2);
+            border-color: rgba(124, 92, 252, 0.28);
+            background: rgba(124, 92, 252, 0.07);
+        }
+
+        .tag.green {
+            color: var(--accent3);
+            border-color: rgba(0, 212, 170, 0.28);
+            background: rgba(0, 212, 170, 0.07);
+        }
+
+        .grid2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        pre,
+        code {
+            font-family: 'Courier New', monospace;
+        }
+
+        pre {
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 18px 20px;
+            font-size: 0.78rem;
+            line-height: 1.8;
+            overflow-x: auto;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fu {
+            animation: fadeUp 0.45s ease both;
+        }
+
+        .d1 {
+            animation-delay: 0.1s;
+        }
+
+        .d2 {
+            animation-delay: 0.2s;
+        }
+
+        .d3 {
+            animation-delay: 0.3s;
+        }
+
+        footer {
+            position: relative;
+            z-index: 1;
+            border-top: 1px solid var(--border);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            color: var(--text3);
+            font-size: 0.78rem;
+        }
+
+        @media (max-width: 680px) {
+            nav {
+                padding: 0 20px;
+            }
+
+            main {
+                padding: 36px 20px;
+            }
+
+            .grid2 {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/" class="brand">⬡ Lab — Main</a>
+        <ul class="nav-links">
+            <li><a href="/" class="<%= active==='home'?'active':'' %>">Home</a></li>
+            <li><a href="/about" class="<%= active==='about'?'active':'' %>">About</a></li>
+            <li><a href="/contact" class="<%= active==='contact'?'active':'' %>">Contact</a></li>
+        </ul>
+        <span class="pill">PORT 3000</span>
+    </nav>
+    <main>

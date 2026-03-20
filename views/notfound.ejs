@@ -1,0 +1,16 @@
+<%- include('partials/header', { title: '404' , active: '' }) %>
+
+    <div style="text-align:center;padding:60px 0;" class="fu">
+        <div
+            style="font-family:'Syne',sans-serif;font-size:6rem;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:16px;">
+            404</div>
+        <h2 style="font-size:1.4rem;margin-bottom:10px;">Route Not Found</h2>
+        <p style="color:var(--text2);margin-bottom:32px;"><code
+                style="background:var(--bg3);padding:2px 8px;border-radius:4px;"><%= path %></code> does not exist on
+            this server.</p>
+        <a href="/" style="text-decoration:none;"><button
+                style="background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;padding:11px 28px;border-radius:var(--radius-sm);font-family:'DM Sans',sans-serif;font-size:0.9rem;font-weight:500;cursor:pointer;">←
+                Back Home</button></a>
+    </div>
+
+    <%- include('partials/footer') %>

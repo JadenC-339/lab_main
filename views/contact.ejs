@@ -1,0 +1,41 @@
+<%- include('partials/header', { title: 'Contact', active: 'contact' }) %>
+
+<div class="fu" style="margin-bottom:44px;">
+  <div class="page-eyebrow">GET /contact → 200 OK</div>
+  <h1 class="page-title">Contact <span style="background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Information</span></h1>
+  <p class="page-sub">Email address and contact details for the student.</p>
+</div>
+
+<div class="grid2 fu d1" style="margin-bottom:24px;">
+  <div class="card" style="display:flex;flex-direction:column;gap:14px;">
+    <div><div class="page-eyebrow">Email</div><h3 style="font-size:1rem;">College Email</h3></div>
+    <div style="background:var(--bg3);border:1px solid var(--border);padding:14px 18px;border-radius:var(--radius-sm);display:flex;align-items:center;gap:10px;">
+      <span style="font-size:1.3rem;">✉</span>
+      <a href="mailto:<%= student.email %>" style="color:var(--accent);text-decoration:none;font-size:0.9rem;font-weight:500;"><%= student.email %></a>
+    </div>
+  </div>
+  <div class="card" style="display:flex;flex-direction:column;gap:14px;">
+    <div><div class="page-eyebrow">Phone</div><h3 style="font-size:1rem;">Mobile Number</h3></div>
+    <div style="background:var(--bg3);border:1px solid var(--border);padding:14px 18px;border-radius:var(--radius-sm);display:flex;align-items:center;gap:10px;">
+      <span style="font-size:1.3rem;">☎</span>
+      <span style="color:var(--text);font-size:0.9rem;font-weight:500;"><%= student.phone %></span>
+    </div>
+  </div>
+</div>
+
+<div class="card fu d2">
+  <div class="page-eyebrow">All Contact Details</div>
+  <div class="info-row"><span class="info-label">Email</span><span class="info-val"><%= student.email %></span></div>
+  <div class="info-row"><span class="info-label">Phone</span><span class="info-val"><%= student.phone %></span></div>
+  <div class="info-row"><span class="info-label">Name</span><span class="info-val"><%= student.name %></span></div>
+</div>
+
+<div class="card fu d3" style="margin-top:24px;">
+  <div class="page-eyebrow">Response Preview</div>
+  <pre><code><span style="color:var(--text2)">GET /contact  →  200 OK</span>
+
+<span style="color:var(--accent3)">Email :</span> <%= student.email %>
+<span style="color:var(--accent3)">Phone :</span> <%= student.phone %></code></pre>
+</div>
+
+<%- include('partials/footer') %>
